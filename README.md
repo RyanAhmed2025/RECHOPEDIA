@@ -1,9 +1,7 @@
 <p align="center">
   <img src="Assets/Rechopedia.png" alt="Rechopedia logo" width="150">
 </p>
-
 <h1 align="center">Rechopedia</h1>
-
 <p align="center"><strong>Your Markdown library, made for reading.</strong><br>
 Find a note, settle into it, and keep your reading flow on your own PC.</p>
 
