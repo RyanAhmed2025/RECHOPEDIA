@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/rechopedia.png" alt="Rechopedia mark" width="112">
+  <img src="rechopedia.png" alt="Rechopedia logo" width="112">
 </p>
 
 <h1 align="center">Rechopedia</h1>
