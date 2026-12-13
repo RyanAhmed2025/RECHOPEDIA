@@ -37,6 +37,12 @@ There's definitely more than what you see.
 
 The 64-bit release is a single executable. It includes the Python application runtime and Rechopedia assets; it uses the shared Microsoft Edge WebView2 Evergreen Runtime available on Windows 11 rather than bundling a second browser runtime. If WebView2 has been removed from a PC, install or repair the Evergreen Runtime before opening Rechopedia.
 
+## Running on a legacy Windows PC
+
+The Windows 11 executable may also run on an updated 64-bit Windows 10 PC. For the best chance of success, use Windows 10 version 22H2 with current updates, install the Microsoft Edge WebView2 Evergreen Runtime if it is missing, then open the Windows 11 executable. Windows 11 includes this shared runtime by default; some Windows 10 systems do not. Microsoft's [WebView2 download page](https://developer.microsoft.com/microsoft-edge/webview2/) provides online and offline installers.
+
+For a fresh Windows 10 PC or a 4 GB RAM system, use the separate **Windows 10 Low RAM** executable when available. It bundles an offline WebView2 installer and installs the runtime only when needed before starting the app. Its About panel identifies it as **1.0.1**. The first launch may take a few minutes and needs about 1 GB of free disk space while the one-file app and runtime are being prepared. OCR runs one page at a time; on a 4 GB PC, close other heavy applications before processing long PDFs. The Windows 11 executable remains an option after installing WebView2 manually, but its About panel and optimizations remain for Windows 11.
+
 ## Build from source
 
 Build on 64-bit Windows with Python 3.11 or newer:
@@ -49,6 +55,8 @@ pyinstaller --clean --noconfirm Rechopedia.spec
 ```
 
 The executable is written to `dist\Rechopedia-1.1.1-Windows-11.exe`. The spec embeds the app UI, PDF.js, OCR engine, and OCR language data. The corresponding third-party notices and component licenses are included in the source tree.
+
+Build the Windows 10 Low RAM executable with `build-windows10-lowram.ps1`. It downloads and verifies Microsoft's signed offline WebView2 installer, then embeds it into the one-file executable. The output is `release\Rechopedia-1.0.1-Windows-10-LowRAM.exe`.
 
 ## Project map
 

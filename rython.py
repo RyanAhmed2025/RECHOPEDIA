@@ -213,6 +213,8 @@ app.register_blueprint(rch_bp)
 def index():
     html = HTML
     inject = '<link rel="stylesheet" href="/rch/app.css"><link id="rch-fonts" rel="stylesheet" href="/rch/fonts.css"><script src="/rch/app.js"></script>'
+    version = '1.0.1' if _is_win10_lowram_bundle() else '1.1.1'
+    html = html.replace('<html lang="en">', f'<html lang="en" data-rch-version="{version}">')
     return html.replace('</body>', inject + '</body>')
 
 # ── HTML / CSS / JS ─────────────────────────────────────────────────────────
@@ -1528,13 +1530,42 @@ def _has_webview2_runtime():
     return False
 
 
+def _is_win10_lowram_bundle():
+    from pathlib import Path
+    root = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parent))
+    return (root / 'win10-lowram.flag').is_file()
+
+
 def _ensure_webview2_runtime():
-    """Windows 11 includes the shared Evergreen WebView2 Runtime used by this release."""
+    """Ensure the shared Evergreen WebView2 Runtime exists before opening the window."""
     if os.name != 'nt' or _has_webview2_runtime():
         return True
     import ctypes
+    from pathlib import Path
+    if _is_win10_lowram_bundle():
+        root = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parent))
+        installer = root / 'MicrosoftEdgeWebView2RuntimeInstallerX64.exe'
+        if installer.is_file():
+            answer = ctypes.windll.user32.MessageBoxW(None,
+                'This Windows 10 build includes the Microsoft WebView2 Runtime installer. The runtime is missing, so Rechopedia will install it now. This may take a few minutes and needs about 1 GB of free disk space during first launch.',
+                'Preparing Rechopedia for Windows 10', 0x40)
+            try:
+                import subprocess
+                subprocess.run([str(installer), '/silent', '/install'], check=False, timeout=900,
+                               creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+            except Exception as exc:
+                ctypes.windll.user32.MessageBoxW(None,
+                    f'WebView2 installation did not complete: {exc}\n\nPlease free disk space or install Microsoft Edge WebView2 Runtime, then retry.',
+                    'Rechopedia could not prepare WebView2', 0x10)
+                return False
+            if _has_webview2_runtime():
+                return True
+            ctypes.windll.user32.MessageBoxW(None,
+                'WebView2 could not be installed. Please check that this PC has enough free disk space, then run Rechopedia again.',
+                'Rechopedia could not prepare WebView2', 0x10)
+            return False
     ctypes.windll.user32.MessageBoxW(None,
-        'Rechopedia 1.1.1 is designed for Windows 11 and uses its shared Microsoft Edge WebView2 Runtime. Windows did not report that runtime as installed. Repair or install the Evergreen WebView2 Runtime from Microsoft, then open Rechopedia again:\n\nhttps://developer.microsoft.com/microsoft-edge/webview2/',
+        'Rechopedia uses the Microsoft Edge WebView2 Runtime. Windows did not report that runtime as installed. Repair or install the Evergreen WebView2 Runtime from Microsoft, then open Rechopedia again:\n\nhttps://developer.microsoft.com/microsoft-edge/webview2/',
         'WebView2 Runtime required', 0x10)
     return False
 

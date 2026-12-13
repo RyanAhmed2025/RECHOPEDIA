@@ -4,6 +4,8 @@
 
 /* ======================= ADAPTER — the only Rython-specific part (fill in Step 0) ======================= */
 const R = window.RADAPTER;                                       // filled in adapter.js (the only Rython-specific file)
+const RELEASE_VERSION = document.documentElement.dataset.rchVersion || '1.1.1';
+const RELEASE_TARGET = RELEASE_VERSION === '1.0.1' ? 'Windows 10 · low-memory build' : 'optimized for Windows 11';
 R.confirm = (m, ok) => askConfirm(m, ok);                          // own OK/Cancel modal
 const hooks = {}, mountCbs = [];                                    // features.js / studio.js plug in here
 const H = (n, ...a) => (hooks[n] ? hooks[n](...a) : undefined);
@@ -625,8 +627,8 @@ const TABS = {
     <div class="row"><div><b>Theme</b><div class="mut">Use the dark / light toggle in the title bar.</div></div></div>`,
   guide: () => `<h3>Guide &amp; Shortcuts</h3>` + GUIDE.map(([h, items]) => `<h4>${h}</h4><ul>${items.map(([a, b]) => `<li><b>${a}.</b> ${esc(b)}</li>`).join('')}</ul>`).join('')
     + `<h4>Keyboard shortcuts</h4><table>${KEYS.map(([k, v]) => `<tr><td><kbd>${esc(k.trim())}</kbd></td><td>${esc(v)}</td></tr>`).join('')}</table>`,
-  about: () => `<h3>Rechopedia 1.1.1</h3><p>A focused, local-first library for reading and working with Markdown, text, and office documents. Search stays on your device; PDFs open in their original view, with optional resumable OCR and editable Markdown. Export clean PDFs or print the rendered page.</p>
-    <div class="row"><b>Release</b><span>1.1.1 · optimized for Windows 11</span></div><div class="row"><b>Developer</b><span>Ryan Ahmed</span></div><div class="row"><b>Built on</b><span>Rython (Flask · pywebview)</span></div><div class="row"><b>Your data</b><span>Plain files in your own folder · no cloud</span></div>`,
+  about: () => `<h3>Rechopedia ${RELEASE_VERSION}</h3><p>A focused, local-first library for reading and working with Markdown, text, and office documents. Search stays on your device; PDFs open in their original view, with optional resumable OCR and editable Markdown. Export clean PDFs or print the rendered page.</p>
+    <div class="row"><b>Release</b><span>${RELEASE_VERSION} · ${RELEASE_TARGET}</span></div><div class="row"><b>Developer</b><span>Ryan Ahmed</span></div><div class="row"><b>Built on</b><span>Rython (Flask · pywebview)</span></div><div class="row"><b>Your data</b><span>Plain files in your own folder · no cloud</span></div>`,
 };
 function openSettings(tab = 'general') {
   const old = $('#rch-settings'); if (old) old.remove();
