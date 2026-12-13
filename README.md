@@ -1,7 +1,7 @@
 <div align="center">
   <img src="rechopedia/logo.svg" alt="Rechopedia" width="76" height="76">
   <h1>Rechopedia</h1>
-  <p><strong>Your documents, inside the strongest most beautiful markdown library.</strong></p>
+  <p><strong>Your documents, in one calm and capable reading space.</strong></p>
   <p>Local-first reading · Ranked search · PDF and OCR · Clean export</p>
   <p><strong>Version 1.1.1 · Windows 11</strong></p>
 </div>
@@ -12,15 +12,15 @@ Rechopedia brings a searchable personal library, a focused document reader, anno
 
 ## A look inside
 
-There's definitely more than what you see.
+These are screenshot slots for the release page. Replace each placeholder with a real capture, keeping the image paths or updating them to match your files.
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/library-index.png" alt="Library" width="100%"><br><sub>Auto-indexing Markdown Library</sub></td>
-    <td align="center"><img src="docs/screenshots/pdf-viewer.png" alt="PDF Viewer" width="100%"><br><sub>PDF reading with OCR</sub></td>
+    <td align="center"><img src="docs/screenshots/library-placeholder.svg" alt="Library screenshot placeholder" width="100%"><br><sub>Library and favorites</sub></td>
+    <td align="center"><img src="docs/screenshots/reader-placeholder.svg" alt="Reader screenshot placeholder" width="100%"><br><sub>Markdown reading and editing</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="docs/screenshots/ranked-search.png" alt="Search Powerhouse" width="66%"><br><sub>Search Experience</sub></td>
+    <td align="center" colspan="2"><img src="docs/screenshots/pdf-placeholder.svg" alt="PDF screenshot placeholder" width="66%"><br><sub>Original PDF view, search, OCR, and export</sub></td>
   </tr>
 </table>
 
@@ -37,11 +37,13 @@ There's definitely more than what you see.
 
 The 64-bit release is a single executable. It includes the Python application runtime and Rechopedia assets; it uses the shared Microsoft Edge WebView2 Evergreen Runtime available on Windows 11 rather than bundling a second browser runtime. If WebView2 has been removed from a PC, install or repair the Evergreen Runtime before opening Rechopedia.
 
+The release executable is attached separately to the GitHub Release. Source archives intentionally omit generated build folders and release binaries.
+
 ## Running on a legacy Windows PC
 
-The Windows 11 executable may also run on an updated 64-bit Windows 10 PC. For the best chance of success, use Windows 10 version 22H2 with current updates, install the Microsoft Edge WebView2 Evergreen Runtime if it is missing, then open the Windows 11 executable. Windows 11 includes this shared runtime by default; some Windows 10 systems do not. Microsoft's [WebView2 download page](https://developer.microsoft.com/microsoft-edge/webview2/) provides online and offline installers.
+The Windows 11 executable may also run on an updated 64-bit Windows 10 PC. For the best chance of success, use Windows 10 version 22H2 with current updates, install the Microsoft Edge WebView2 Evergreen Runtime if it is missing, then open the Windows 11 executable. Windows 11 includes this shared runtime by default; some Windows 10 systems do not. Microsoft's [WebView2 download page](https://developer.microsoft.com/microsoft-edge/webview2/) provides both an online bootstrapper and an offline installer.
 
-For a fresh Windows 10 PC or a 4 GB RAM system, use the separate **Windows 10 Low RAM** executable when available. It bundles an offline WebView2 installer and installs the runtime only when needed before starting the app. Its About panel identifies it as **1.0.1**. The first launch may take a few minutes and needs about 1 GB of free disk space while the one-file app and runtime are being prepared. OCR runs one page at a time; on a 4 GB PC, close other heavy applications before processing long PDFs. The Windows 11 executable remains an option after installing WebView2 manually, but its About panel and optimizations remain for Windows 11.
+For a fresh Windows 10 PC or a 4 GB RAM system, use **`Rechopedia-Legacy-Win10-v1.0.1.exe`**. It is a single executable containing the app, Python runtime, assets, and Microsoft's signed offline WebView2 installer. It installs the shared runtime only if it is missing, so it works without a network connection and avoids requiring a separate setup file. Its About panel identifies it as **1.0.1**. The first launch may take a few minutes and needs about 1 GB of free disk space while the app and runtime are prepared. OCR runs one page at a time; on a 4 GB PC, close other heavy applications before processing long PDFs.
 
 ## Build from source
 
@@ -56,7 +58,7 @@ pyinstaller --clean --noconfirm Rechopedia.spec
 
 The executable is written to `dist\Rechopedia-1.1.1-Windows-11.exe`. The spec embeds the app UI, PDF.js, OCR engine, and OCR language data. The corresponding third-party notices and component licenses are included in the source tree.
 
-Build the Windows 10 Low RAM executable with `build-windows10-lowram.ps1`. It downloads and verifies Microsoft's signed offline WebView2 installer, then embeds it into the one-file executable. The output is `release\Rechopedia-1.0.1-Windows-10-LowRAM.exe`.
+Build the Windows 10 legacy executable with `build-windows10-lowram.ps1`. It downloads and verifies Microsoft's signed offline WebView2 installer, then embeds it into the one-file executable. The output is `release-legacy-win10\Rechopedia-Legacy-Win10-v1.0.1.exe`.
 
 ## Project map
 
@@ -74,4 +76,4 @@ Rechopedia's original source code and assets are **All Rights Reserved** under t
 
 The included Rython container is governed separately by its original [Rython license](LICENSE.md). Portions of this software are based on [Rython](https://github.com/RyanAhmed2025/RYTHON), Copyright © 2025 Ryan Ahmed. The complete license and attribution terms remain in the repository. Other bundled components retain their own licenses; see [Third-party notices](docs/THIRD_PARTY_NOTICES.md) and the license files alongside them.
 
-© 2026 Rechopedia - Ryan Ahmed. All rights reserved.
+© 2026 Rechopedia contributors. All rights reserved.

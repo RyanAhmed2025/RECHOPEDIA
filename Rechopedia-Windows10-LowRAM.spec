@@ -7,7 +7,7 @@ from PyInstaller.building.datastruct import Tree
 webview2_offline = Path('build-human-test-data/MicrosoftEdgeWebView2RuntimeInstallerX64.exe')
 if not webview2_offline.is_file():
     raise FileNotFoundError('Run build-windows10-lowram.ps1 first to download the Microsoft WebView2 offline installer.')
-legacy_app_js = Path('build/Rechopedia-Windows10/app-win10.js')
+legacy_app_js = Path('build/Rechopedia-Windows10/app.js')
 legacy_app_js.parent.mkdir(parents=True, exist_ok=True)
 app_js = Path('rechopedia/app.js').read_text(encoding='utf-8')
 app_js = app_js.replace("const RELEASE_VERSION = document.documentElement.dataset.rchVersion || '1.1.1';", "const RELEASE_VERSION = document.documentElement.dataset.rchVersion || '1.0.1';")
@@ -41,7 +41,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='Rechopedia-1.0.1-Windows-10-LowRAM',
+    name='Rechopedia-Legacy-Win10-v1.0.1',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

@@ -1546,22 +1546,22 @@ def _ensure_webview2_runtime():
         root = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parent))
         installer = root / 'MicrosoftEdgeWebView2RuntimeInstallerX64.exe'
         if installer.is_file():
-            answer = ctypes.windll.user32.MessageBoxW(None,
-                'This Windows 10 build includes the Microsoft WebView2 Runtime installer. The runtime is missing, so Rechopedia will install it now. This may take a few minutes and needs about 1 GB of free disk space during first launch.',
+            ctypes.windll.user32.MessageBoxW(None,
+                'The Microsoft WebView2 Runtime is missing. This single-file build includes its signed offline installer and will set it up now. This may take a few minutes and needs about 1 GB of free disk space.',
                 'Preparing Rechopedia for Windows 10', 0x40)
             try:
                 import subprocess
-                subprocess.run([str(installer), '/silent', '/install'], check=False, timeout=900,
-                               creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+                result = subprocess.run([str(installer), '/silent', '/install'], check=False, timeout=900,
+                                        creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
             except Exception as exc:
                 ctypes.windll.user32.MessageBoxW(None,
-                    f'WebView2 installation did not complete: {exc}\n\nPlease free disk space or install Microsoft Edge WebView2 Runtime, then retry.',
+                    f'The included WebView2 setup could not start: {exc}\n\nFree disk space and retry, or install Microsoft Edge WebView2 Runtime from:\nhttps://developer.microsoft.com/microsoft-edge/webview2/',
                     'Rechopedia could not prepare WebView2', 0x10)
                 return False
             if _has_webview2_runtime():
                 return True
             ctypes.windll.user32.MessageBoxW(None,
-                'WebView2 could not be installed. Please check that this PC has enough free disk space, then run Rechopedia again.',
+                f'The included offline WebView2 setup did not register its runtime (exit code {result.returncode}). Check that at least 1 GB of disk space is free, restart Windows if requested, and try again. If setup still fails, install Microsoft Edge WebView2 Runtime from:\nhttps://developer.microsoft.com/microsoft-edge/webview2/',
                 'Rechopedia could not prepare WebView2', 0x10)
             return False
     ctypes.windll.user32.MessageBoxW(None,
