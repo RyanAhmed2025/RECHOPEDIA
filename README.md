@@ -1,7 +1,7 @@
 <div align="center">
   <img src="rechopedia/logo.svg" alt="Rechopedia" width="76" height="76">
   <h1>Rechopedia</h1>
-  <p><strong>Your documents, in one calm and capable reading space.</strong></p>
+  <p><strong>Your documents, inside the strongest most beautiful markdown library.</strong></p>
   <p>Local-first reading · Ranked search · PDF and OCR · Clean export</p>
   <p><strong>Version 1.1.1 · Windows 11</strong></p>
 </div>
