@@ -64,6 +64,8 @@ The executable is written to `dist\Rechopedia-1.1.1-Windows-11.exe`. The spec em
 
 ## License
 
-Rechopedia's original source code and assets are **All Rights Reserved** under the proprietary terms in [LICENSE](LICENSE). No permission to copy, modify, redistribute, or create derivative works is granted by publication of this repository. Third-party components remain under their own licenses; see [Third-party notices](docs/THIRD_PARTY_NOTICES.md) and the license files distributed with those components.
+Rechopedia's original source code and assets are **All Rights Reserved** under the proprietary terms in [LICENSE](LICENSE). No permission to copy, modify, redistribute, or create derivative works is granted by publication of this repository.
+
+The included Rython container is governed separately by its original [Rython license](LICENSE.md). Portions of this software are based on [Rython](https://github.com/RyanAhmed2025/RYTHON), Copyright © 2025 Ryan Ahmed. The complete license and attribution terms remain in the repository. Other bundled components retain their own licenses; see [Third-party notices](docs/THIRD_PARTY_NOTICES.md) and the license files alongside them.
 
 © 2026 Rechopedia contributors. All rights reserved.

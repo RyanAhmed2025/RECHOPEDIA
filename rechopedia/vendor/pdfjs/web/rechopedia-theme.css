@@ -1,0 +1,46 @@
+:root {
+  color-scheme: dark;
+  --main-color: #e7e9ec;
+  --body-bg-color: #050505;
+  --toolbar-bg-color: #101113;
+  --sidebar-toolbar-bg-color: #090a0b;
+  --sidebar-bg-color: #080909;
+  --rechopedia-accent: #00f2ff;
+  --rechopedia-separator: rgba(0, 242, 255, .18);
+}
+html, body, #outerContainer, #mainContainer, #viewerContainer { background: #050505 !important; }
+#toolbarContainer, #toolbarViewer, #toolbarSidebar, #sidebarContainer, #secondaryToolbar, #findbar, #editorModeButtons {
+  background: #101113 !important;
+}
+#toolbarContainer, #sidebarContainer, #secondaryToolbar, #findbar { border-color: var(--rechopedia-separator) !important; }
+button[aria-pressed="true"], .toolbarButton.toggled, .toolbarButton[aria-expanded="true"] {
+  color: var(--rechopedia-accent) !important;
+}
+.toolbarButton:hover, .dropdownToolbarButton:hover, .secondaryToolbarButton:hover {
+  background-color: color-mix(in srgb, var(--rechopedia-accent) 18%, transparent) !important;
+}
+html[data-rch-theme="light"] {
+  color-scheme: light;
+  --main-color: #202426;
+  --body-bg-color: #f3f4f5;
+  --toolbar-bg-color: #f7f8f8;
+  --sidebar-toolbar-bg-color: #eef0f1;
+  --sidebar-bg-color: #f5f6f6;
+  --rechopedia-accent: #008b8b;
+  --rechopedia-separator: rgba(0, 139, 139, .2);
+}
+html[data-rch-theme="light"], html[data-rch-theme="light"] body,
+html[data-rch-theme="light"] #outerContainer, html[data-rch-theme="light"] #mainContainer,
+html[data-rch-theme="light"] #viewerContainer { background: #f3f4f5 !important; }
+html[data-rch-theme="light"] #toolbarContainer, html[data-rch-theme="light"] #toolbarViewer,
+html[data-rch-theme="light"] #toolbarSidebar, html[data-rch-theme="light"] #sidebarContainer,
+html[data-rch-theme="light"] #secondaryToolbar, html[data-rch-theme="light"] #findbar,
+html[data-rch-theme="light"] #editorModeButtons { background: #f7f8f8 !important; }
+html[data-rch-theme="light"] button[aria-pressed="true"],
+html[data-rch-theme="light"] .toolbarButton.toggled,
+html[data-rch-theme="light"] .toolbarButton[aria-expanded="true"] { color: var(--rechopedia-accent) !important; }
+html[data-rch-theme="light"] .toolbarButton:hover,
+html[data-rch-theme="light"] .dropdownToolbarButton:hover,
+html[data-rch-theme="light"] .secondaryToolbarButton:hover {
+  background-color: color-mix(in srgb, var(--rechopedia-accent) 16%, transparent) !important;
+}

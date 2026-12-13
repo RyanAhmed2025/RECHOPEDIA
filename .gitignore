@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Generated builds and packaged outputs
+/build/
+/build-*/
+/dist/
+/dist-*/
+/release/
+/release/*.build/
+/release/*.exe
+/release/*.zip
+/build_assets/
+
+# Local reading samples accidentally stored alongside project documentation
+/docs/Admit Second Sem WBSU.md
+/docs/Admit Second Sem WBSU.pdf
+/docs/As you like it.pdf
+/docs/Economic Empowerment of Women.md
+/docs/Economic Empowerment of Women.pdf
+/docs/Economic Empowerment of Women - OCR.md
+
+# Local app data and test fixtures
+*.db
+*.sqlite
+*.sqlite3
+build-human-test-data/
+*.log
+*.tmp
+
+# Windows / editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
