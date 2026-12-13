@@ -12,8 +12,7 @@ Rechopedia brings a searchable personal library, a focused document reader, anno
 
 ## A look inside
 
-These are screenshot slots for the release page. Replace each placeholder with a real capture, keeping the image paths or updating them to match your files.
-
+More to see, inside, you will...
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/ranked-search.png" alt="Search Experience" width="100%"><br><sub>Search Experience</sub></td>
