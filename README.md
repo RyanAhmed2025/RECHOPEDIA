@@ -16,11 +16,11 @@ These are screenshot slots for the release page. Replace each placeholder with a
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/library-placeholder.svg" alt="Library screenshot placeholder" width="100%"><br><sub>Library and favorites</sub></td>
-    <td align="center"><img src="docs/screenshots/reader-placeholder.svg" alt="Reader screenshot placeholder" width="100%"><br><sub>Markdown reading and editing</sub></td>
+    <td align="center"><img src="docs/screenshots/library-index.png" alt="Library" width="100%"><br><sub>Auto-indexing Markdown Library</sub></td>
+    <td align="center"><img src="docs/screenshots/pdf-viewer.pdf" alt="PDF Viewer" width="100%"><br><sub>PDF reading with OCR</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="docs/screenshots/pdf-placeholder.svg" alt="PDF screenshot placeholder" width="66%"><br><sub>Original PDF view, search, OCR, and export</sub></td>
+    <td align="center" colspan="2"><img src="docs/screenshots/ranked-search.pdf" alt="Search Powerhouse" width="66%"><br><sub>Search Experience</sub></td>
   </tr>
 </table>
 
