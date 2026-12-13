@@ -580,42 +580,51 @@ async function runPdfOcr() {
       if(session.cancelled)break;
       currentPage=n;
       button.textContent=`OCR ${n}/${pdf.numPages}`;
-      const page=await pdf.getPage(n), base=page.getViewport({scale:1}), scale=Math.min(2.2,1800/Math.max(base.width,base.height)), view=page.getViewport({scale});
-      const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d',{willReadFrequently:true});
-      canvas.width=Math.ceil(view.width); canvas.height=Math.ceil(view.height);
-      await page.render({canvasContext:ctx,viewport:view}).promise;
-      const {data}=await worker.recognize(canvas,{}, {blocks:true}),
-        lines=(data.lines||data.blocks?.flatMap(b=>(b.paragraphs||[]).flatMap(p=>p.lines||[]))||[]).filter(x=>x.text?.trim());
-      if(!lines.length&&data.text?.trim()) lines.push(...data.text.split(/\r?\n/).filter(x=>x.trim()).map((text,i)=>({text,bbox:{x0:0,y0:i*18,y1:(i+1)*18,x1:0}})));
-      lines.sort((a,b)=>(a.bbox?.y0||0)-(b.bbox?.y0||0)||(a.bbox?.x0||0)-(b.bbox?.x0||0));
-      const heights=lines.map(x=>Math.max(1,(x.bbox?.y1||0)-(x.bbox?.y0||0))).sort((a,b)=>a-b), median=heights[Math.floor(heights.length/2)]||1;
-      const out=lines.map(x=>{
-        const text=x.text.trim(), h=Math.max(1,(x.bbox?.y1||0)-(x.bbox?.y0||0)), letters=[...text].filter(c=>/\p{L}/u.test(c)); recognizedChars += letters.length;
-        const upper=letters.length>3&&letters.filter(c=>c===c.toUpperCase()).length/letters.length>.9;
-        const escText=mdLine(text);
-        if(h>median*2.45&&text.length<100)return '### '+escText;
-        if(h>median*1.65&&text.length<110)return '#### '+escText;
-        if(h>median*1.28&&text.length<120)return '##### '+escText;
-        return upper&&text.length<90?'**'+escText+'**':escText;
-      });
-      pageText.set(n,`## Page ${n}\n\n${out.join('  \n')||'*No text recognized on this page.*'}`);
-      pending.push({page:n,text:pageText.get(n)}); pendingCount++;
-      canvas.width=canvas.height=1; page.cleanup();
+      let page=null,canvas=null;
+      try {
+        page=await pdf.getPage(n); const base=page.getViewport({scale:1}), scale=Math.min(2.2,1800/Math.max(base.width,base.height)), view=page.getViewport({scale});
+        canvas=document.createElement('canvas'); const ctx=canvas.getContext('2d',{willReadFrequently:true});
+        canvas.width=Math.ceil(view.width); canvas.height=Math.ceil(view.height);
+        await page.render({canvasContext:ctx,viewport:view}).promise;
+        const {data}=await worker.recognize(canvas,{}, {blocks:true}),
+          lines=(data.lines||data.blocks?.flatMap(b=>(b.paragraphs||[]).flatMap(p=>p.lines||[]))||[]).filter(x=>x.text?.trim());
+        if(!lines.length&&data.text?.trim()) lines.push(...data.text.split(/\r?\n/).filter(x=>x.trim()).map((text,i)=>({text,bbox:{x0:0,y0:i*18,y1:(i+1)*18,x1:0}})));
+        lines.sort((a,b)=>(a.bbox?.y0||0)-(b.bbox?.y0||0)||(a.bbox?.x0||0)-(b.bbox?.x0||0));
+        const heights=lines.map(x=>Math.max(1,(x.bbox?.y1||0)-(x.bbox?.y0||0))).sort((a,b)=>a-b), median=heights[Math.floor(heights.length/2)]||1;
+        const out=lines.map(x=>{
+          const text=x.text.trim(), h=Math.max(1,(x.bbox?.y1||0)-(x.bbox?.y0||0)), letters=[...text].filter(c=>/\p{L}/u.test(c));
+          const upper=letters.length>3&&letters.filter(c=>c===c.toUpperCase()).length/letters.length>.9;
+          const escText=mdLine(text);
+          if(h>median*2.45&&text.length<100)return '### '+escText;
+          if(h>median*1.65&&text.length<110)return '#### '+escText;
+          if(h>median*1.28&&text.length<120)return '##### '+escText;
+          return upper&&text.length<90?'**'+escText+'**':escText;
+        });
+        pageText.set(n,`## Page ${n}\n\n${out.join('  \n')||'*No text recognized on this page.*'}`);
+        pending.push({page:n,text:pageText.get(n)}); pendingCount++;
+      } catch(error) {
+        console.warn(`OCR could not read PDF page ${n}; it will remain resumable`,error);
+      } finally {
+        if(canvas){canvas.width=canvas.height=1;}
+        try{page?.cleanup();}catch{}
+      }
       if(pendingCount>=5||session.cancelled)await checkpoint();
       if(session.cancelled)break;
     }
     await checkpoint();
-    if(session.cancelled||pageText.size<pdf.numPages){toast(`OCR paused · ${pageText.size}/${pdf.numPages} pages saved; run OCR again to resume`);return;}
-    const pages=[...pageText.entries()].sort((a,b)=>a[0]-b[0]).map(([,text])=>text);
-    const recognizedChars=(pages.join('\n').match(/\p{L}/gu)||[]).length;
-    if(recognizedChars<5) throw new Error('No text was recognized. Check that the PDF pages contain visible text and try a higher-quality source.');
+    const pages=Array.from({length:pdf.numPages},(_,i)=>pageText.get(i+1)||`## Page ${i+1}\n\n*OCR could not read this page in this pass. Run OCR again to retry it.*`);
+    const recognizedContent=pages.join('\n').replace(/^## Page \d+\s*$/gm,'').replace(/^\*No text recognized on this page\.\*$/gm,'').replace(/^\*OCR could not read this page.*\*$/gm,'');
+    const recognizedChars=(recognizedContent.match(/[\p{L}\p{N}]/gu)||[]).length;
     const markdown=`# ${mdLine(stem(base(rel)))}\n\n> OCR text is a best-effort reading of the original pages. Check uncertain words against the PDF.\n\n${pages.join('\n\n')}\n`;
     button.textContent='Saving OCR…';
     const result=await J('/rch/pdf-ocr',{rel,markdown});
     if(!result.ok) throw new Error(result.error||'OCR text could not be saved');
     if(S.cur?.rel!==rel)return;
     S.html=result.html; S.pdfText=true; S.pdfOcr=true; C.setMode(); C.applyHL('top');
-    toast(`OCR ready · ${pdf.numPages} pages indexed`);
+    if(session.cancelled)toast(`OCR paused · ${pageText.size}/${pdf.numPages} pages saved; partial text is ready`);
+    else if(pageText.size<pdf.numPages)toast(`Partial OCR ready · ${pageText.size}/${pdf.numPages} pages; run OCR again to retry missed pages`);
+    else if(!recognizedChars)toast('OCR finished · no readable text found; the page notes remain available to edit');
+    else toast(`OCR ready · ${pdf.numPages} pages indexed`);
   } catch(error) { R.alert('Could not OCR this PDF: '+error.message); }
   finally { try{await worker?.terminate();}catch{} try{await pdf?.destroy();}catch{} if(activeOcr===session)activeOcr=null;cancel.hidden=true;cancel.disabled=false;button.disabled=false;if(S.cur?.rel===rel)button.textContent=S.pdfOcr?'OCR ready':saved?'Resume OCR':'Run OCR'; }
 }
@@ -707,14 +716,20 @@ document.addEventListener('keydown', e => {
       (e.key.length === 1 || e.key === 'Backspace' || e.key === 'Delete')) {
     requestAnimationFrame(() => { if (i === R.unibarInput()) scheduleUnibarSearch(i); });
   }
-  if (e.target.closest?.('#unibarResultsToggle')) { e.preventDefault(); e.stopPropagation(); if (U.rows.length) { if (U.open) uCollapse(); else uRender(); } return; }
+  // The overview button's keyboard-generated click toggles the panel. Arrow
+  // keys only move the result selection; treating every key as a toggle made
+  // ArrowUp/ArrowDown instantly dismiss the overview when the button had focus.
+  if (e.target.closest?.('#unibarResultsToggle') && U.rows.length && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+    e.preventDefault(); e.stopPropagation(); uSelect(U.i + (e.key === 'ArrowDown' ? 1 : -1), false); return;
+  }
   if (inU && U.open) {
     if (/\.pdf$/i.test(S.cur?.rel||'') && (e.key === 'ArrowDown' || e.key === 'ArrowUp') && cycleForegroundPdf(e.key==='ArrowUp')) { e.preventDefault(); e.stopPropagation(); return; }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); U.opened=false; uSelect(U.i + (e.key === 'ArrowDown' ? 1 : -1), false); return; }
     if (e.key === 'Enter' && U.rows.length) { e.preventDefault(); e.stopPropagation(); uOpen(U.rows[U.i]); return; }
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); uClose(); R.unibarClose(); return; }
   }
-  if (inU && !U.open && U.rows.length && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); e.stopPropagation(); const next=U.i + (e.key === 'ArrowDown' ? 1 : -1); if(U.opened){uSelect(next,false);uOpenSoon(U.rows[U.i]);}else{uRender();uSelect(next,false);} return; }
+  if (inU && !U.open && U.rows.length && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); e.stopPropagation(); uSelect(U.i + (e.key === 'ArrowDown' ? 1 : -1), false); return; }
+  if (inU && !U.open && U.rows.length && e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); uOpen(U.rows[U.i]); return; }
   const c = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
   if (S.read && !/INPUT|TEXTAREA/.test((e.target.tagName || ''))) {                     // read mode: smooth keyboard scrolling
     const sc = $('#rch-scroll'), by = y => { e.preventDefault(); sc.scrollBy({ top: y, behavior: 'smooth' }); };
