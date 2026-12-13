@@ -12,7 +12,7 @@ Rechopedia brings a searchable personal library, a focused document reader, anno
 
 ## A look inside
 
-These are screenshot slots for the release page. Replace each placeholder with a real capture, keeping the image paths or updating them to match your files.
+There's definitely more than what you see.
 
 <table>
   <tr>
@@ -36,8 +36,6 @@ These are screenshot slots for the release page. Replace each placeholder with a
 ## Windows 11 release
 
 The 64-bit release is a single executable. It includes the Python application runtime and Rechopedia assets; it uses the shared Microsoft Edge WebView2 Evergreen Runtime available on Windows 11 rather than bundling a second browser runtime. If WebView2 has been removed from a PC, install or repair the Evergreen Runtime before opening Rechopedia.
-
-The release executable is attached separately to the GitHub Release. Source archives intentionally omit generated build folders and release binaries.
 
 ## Build from source
 
