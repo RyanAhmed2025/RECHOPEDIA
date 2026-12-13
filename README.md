@@ -17,10 +17,10 @@ These are screenshot slots for the release page. Replace each placeholder with a
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/library-index.png" alt="Library" width="100%"><br><sub>Auto-indexing Markdown Library</sub></td>
-    <td align="center"><img src="docs/screenshots/pdf-viewer.pdf" alt="PDF Viewer" width="100%"><br><sub>PDF reading with OCR</sub></td>
+    <td align="center"><img src="docs/screenshots/pdf-viewer.png" alt="PDF Viewer" width="100%"><br><sub>PDF reading with OCR</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="docs/screenshots/ranked-search.pdf" alt="Search Powerhouse" width="66%"><br><sub>Search Experience</sub></td>
+    <td align="center" colspan="2"><img src="docs/screenshots/ranked-search.png" alt="Search Powerhouse" width="66%"><br><sub>Search Experience</sub></td>
   </tr>
 </table>
 
