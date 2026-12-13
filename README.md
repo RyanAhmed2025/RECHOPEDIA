@@ -1,58 +1,69 @@
-<p align="center">
-  <img src="Assets/Rechopedia.png" alt="Rechopedia logo" width="150">
-</p>
-<h1 align="center">Rechopedia</h1>
-<p align="center"><strong>Your Markdown library, made for reading.</strong><br>
-Find a note, settle into it, and keep your reading flow on your own PC.</p>
-
-<p align="center">
-  <a href="release/Rechopedia.exe">Download for Windows</a> ·
-  <a href="LICENSE.md">License</a>
-</p>
+<div align="center">
+  <img src="rechopedia/logo.svg" alt="Rechopedia" width="76" height="76">
+  <h1>Rechopedia</h1>
+  <p><strong>Your documents, in one calm and capable reading space.</strong></p>
+  <p>Local-first reading · Ranked search · PDF and OCR · Clean export</p>
+  <p><strong>Version 1.1.1 · Windows 11</strong></p>
+</div>
 
 ---
 
-Rechopedia opens a folder of Markdown files as a focused reading library. Documents stay in that folder. Search indexes, reading notes, and preferences stay on your PC; inserted images are saved beside their document.
+Rechopedia brings a searchable personal library, a focused document reader, annotations, and PDF tools together in a desktop app built on the Rython container. Your library stays in ordinary files on your device.
 
-## What it does
+## A look inside
 
-- Search across document titles, headings, and text, with keyboard navigation and match highlighting.
-- Read in a clean view, then add highlights, comments, and bookmarks without changing the source text.
-- Insert, crop, resize, wrap, and reposition images in the document.
-- Keep favorites, browse visual previews, and return to your last reading position.
-- Switch between dark and light themes.
+These are screenshot slots for the release page. Replace each placeholder with a real capture, keeping the image paths or updating them to match your files.
 
-## Start reading
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/library-placeholder.svg" alt="Library screenshot placeholder" width="100%"><br><sub>Library and favorites</sub></td>
+    <td align="center"><img src="docs/screenshots/reader-placeholder.svg" alt="Reader screenshot placeholder" width="100%"><br><sub>Markdown reading and editing</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/screenshots/pdf-placeholder.svg" alt="PDF screenshot placeholder" width="66%"><br><sub>Original PDF view, search, OCR, and export</sub></td>
+  </tr>
+</table>
 
-1. Download [Rechopedia for Windows](release/Rechopedia.exe) and run it.
-2. Choose the folder that contains your `.md` files. Rechopedia indexes the folder in place.
-3. Search or browse your library and open a document.
+## Made for real document work
 
-The executable includes its Python runtime. Windows 11 with the Microsoft Edge WebView2 Runtime is required to display the app window; most current Windows 11 installations already have it.
+- **One library, many formats.** Browse Markdown, text, office documents, and PDFs from a chosen local folder.
+- **Search that follows your work.** Find content across readable files, with Markdown ranked first. When a PDF is open, its own search can jump through matches in the document.
+- **Read PDFs in their original layout.** OCR is optional; when needed, it can produce editable Markdown alongside the untouched original.
+- **Keep useful context.** Add highlights, notes, and favorites while reading.
+- **Export what you see.** Create a rendered PDF or print the reader view without Markdown syntax.
+- **Stay in control of your files.** Imported originals and editable documents remain local and accessible outside the app.
+
+## Windows 11 release
+
+The 64-bit release is a single executable. It includes the Python application runtime and Rechopedia assets; it uses the shared Microsoft Edge WebView2 Evergreen Runtime available on Windows 11 rather than bundling a second browser runtime. If WebView2 has been removed from a PC, install or repair the Evergreen Runtime before opening Rechopedia.
+
+The release executable is attached separately to the GitHub Release. Source archives intentionally omit generated build folders and release binaries.
 
 ## Build from source
 
-Use Windows with Python and install the project and packaging dependencies:
+Build on 64-bit Windows with Python 3.11 or newer:
 
 ```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements-build.txt
-python -m PyInstaller --noconfirm --clean Rechopedia.spec
+pyinstaller --clean --noconfirm Rechopedia.spec
 ```
 
-PyInstaller writes `dist/Rechopedia.exe`. The spec packages the app icon and browser-facing assets into a single executable.
+The executable is written to `dist\Rechopedia-1.1.1-Windows-11.exe`. The spec embeds the app UI, PDF.js, OCR engine, and OCR language data. The corresponding third-party notices and component licenses are included in the source tree.
 
-To run the app from source instead:
+## Project map
 
-```powershell
-python -m pip install -r requirements.txt
-python rython.py
-```
+| Path | Contents |
+| --- | --- |
+| `rython.py` | Rython desktop container and app startup |
+| `rechopedia/` | Rechopedia interface, reader features, and local web assets |
+| `rechopedia/vendor/` | Bundled PDF and OCR components with their licenses |
+| `docs/` | Search and design notes, platform research, and third-party notices |
+| `Rechopedia.spec` | Windows executable packaging recipe |
 
-## Project files
+## License
 
-- `rython.py` — Windows window shell and local Flask server
-- `rechopedia/` — library, search, rendering, and reader UI
-- `docs/` — search architecture and interface map
-- `release/Rechopedia.exe` — portable Windows build
+Rechopedia's original source code and assets are **All Rights Reserved** under the proprietary terms in [LICENSE](LICENSE). No permission to copy, modify, redistribute, or create derivative works is granted by publication of this repository. Third-party components remain under their own licenses; see [Third-party notices](docs/THIRD_PARTY_NOTICES.md) and the license files distributed with those components.
 
-Rechopedia uses the Rython desktop shell and is distributed under the terms in [LICENSE.md](LICENSE.md).
+© 2026 Rechopedia contributors. All rights reserved.
