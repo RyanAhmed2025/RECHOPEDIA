@@ -36,13 +36,12 @@ More to see, inside, you will...
 
 The 64-bit release is a single executable. It includes the Python application runtime and Rechopedia assets; it uses the shared Microsoft Edge WebView2 Evergreen Runtime available on Windows 11 rather than bundling a second browser runtime. If WebView2 has been removed from a PC, install or repair the Evergreen Runtime before opening Rechopedia.
 
-The release executable is attached separately to the GitHub Release. Source archives intentionally omit generated build folders and release binaries.
 
 ## Running on a legacy Windows PC
 
 The Windows 11 executable may also run on an updated 64-bit Windows 10 PC. For the best chance of success, use Windows 10 version 22H2 with current updates, install the Microsoft Edge WebView2 Evergreen Runtime if it is missing, then open the Windows 11 executable. Windows 11 includes this shared runtime by default; some Windows 10 systems do not. Microsoft's [WebView2 download page](https://developer.microsoft.com/microsoft-edge/webview2/) provides both an online bootstrapper and an offline installer.
 
-For a fresh Windows 10 PC or a 4 GB RAM system, use **`Rechopedia-Legacy-Win10-v1.0.1.exe`**. It is a single executable containing the app, Python runtime, assets, and Microsoft's signed offline WebView2 installer. It installs the shared runtime only if it is missing, so it works without a network connection and avoids requiring a separate setup file. Its About panel identifies it as **1.0.1**. The first launch may take a few minutes and needs about 1 GB of free disk space while the app and runtime are prepared. OCR runs one page at a time; on a 4 GB PC, close other heavy applications before processing long PDFs.
+For a fresh Windows 10 PC or a 4 GB RAM system, use **`Rechopedia-Legacy-Win10-v1.0.1.exe`**. It is a single executable containing the app, Python runtime, assets, and Microsoft's signed offline WebView2 installer. It installs the shared runtime only if it is missing, so it works without a network connection and avoids requiring a separate setup file. 
 
 ## Build from source
 
@@ -75,5 +74,5 @@ Rechopedia's original source code and assets are **All Rights Reserved** under t
 
 The included Rython container is governed separately by its original [Rython license](LICENSE.md). Portions of this software are based on [Rython](https://github.com/RyanAhmed2025/RYTHON), Copyright © 2025 Ryan Ahmed. The complete license and attribution terms remain in the repository. Other bundled components retain their own licenses; see [Third-party notices](docs/THIRD_PARTY_NOTICES.md) and the license files alongside them.
 
-© 2026 Rechopedia contributors. All rights reserved.
+© 2026 Ryan Ahmed • All rights reserved.
 
