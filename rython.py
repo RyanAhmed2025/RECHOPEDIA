@@ -1614,3 +1614,4 @@ if __name__ == '__main__':
             pass
     window.events.shown += set_window_icon
     webview.start(debug=False)
+

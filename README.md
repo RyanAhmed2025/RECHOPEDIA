@@ -77,3 +77,4 @@ Rechopedia's original source code and assets are **All Rights Reserved** under t
 The included Rython container is governed separately by its original [Rython license](LICENSE.md). Portions of this software are based on [Rython](https://github.com/RyanAhmed2025/RYTHON), Copyright © 2025 Ryan Ahmed. The complete license and attribution terms remain in the repository. Other bundled components retain their own licenses; see [Third-party notices](docs/THIRD_PARTY_NOTICES.md) and the license files alongside them.
 
 © 2026 Rechopedia contributors. All rights reserved.
+

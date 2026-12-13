@@ -57,3 +57,4 @@ exe = EXE(
     icon=['rechopedia\\app.ico'],
 )
 
+

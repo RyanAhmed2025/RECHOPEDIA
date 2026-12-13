@@ -17,3 +17,4 @@ $dist = Join-Path $repo 'release-legacy-win10'
 $work = Join-Path $repo 'build\Rechopedia-Windows10'
 pyinstaller --clean --noconfirm --distpath $dist --workpath $work Rechopedia-Windows10-LowRAM.spec
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed with exit code $LASTEXITCODE" }
+
