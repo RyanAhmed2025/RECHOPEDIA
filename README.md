@@ -6,7 +6,7 @@
 Find a note, settle into it, and keep your reading flow on your own PC.</p>
 
 <p align="center">
-  <a href="release/Rechopedia-x86-v1.0.0">Download for Windows</a> ·
+  <a href="release/Rechopedia.exe">Download for Windows</a> ·
   <a href="LICENSE.md">License</a>
 </p>
 
@@ -24,7 +24,7 @@ Rechopedia opens a folder of Markdown files as a focused reading library. Docume
 
 ## Start reading
 
-1. Download [Rechopedia for Windows](release/Rechopedia-x86-v1.0.0) and run it.
+1. Download [Rechopedia for Windows](release/Rechopedia.exe) and run it.
 2. Choose the folder that contains your `.md` files. Rechopedia indexes the folder in place.
 3. Search or browse your library and open a document.
 
